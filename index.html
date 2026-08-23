@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로또 매직 - 행운의 로또 번호 자동 생성기</title>
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fa-solid fa-ticket-simple"></i>
+        <span>LottoMagic</span>
+      </div>
+      <nav class="nav-menu">
+        <a href="#hero" class="nav-link active">홈</a>
+        <a href="#features" class="nav-link">주요 특징</a>
+        <a href="#app-demo" class="nav-link">번호 생성기</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="테마 전환">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section id="hero" class="hero-section">
+      <div class="container hero-content">
+        <div class="badge">🚀 LottoMagic v1.0</div>
+        <h1 class="hero-title">인생역전을 위한<br><span class="gradient-text">행운의 로또 번호 생성</span></h1>
+        <p class="hero-desc">
+          정교한 필터링 알고리즘과 아름다운 실시간 3D 스타일 볼 머신 추첨을 통해 행운의 조합을 찾아보세요. 모바일 및 다크모드 완벽 지원!
+        </p>
+        <div class="hero-buttons">
+          <a href="#app-demo" class="btn btn-primary">추첨하러 가기</a>
+          <button id="btn-quick-generate" class="btn btn-secondary">번개 자동 번호 생성</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+      <div class="container">
+        <h2 class="section-title">스마트 로또 분석 엔진</h2>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-dice"></i></div>
+            <h3 class="card-title">동적 볼 추첨 효과</h3>
+            <p class="card-desc">로또 기계 안에서 번호들이 세차게 튀고 굴러다니는 시각적 물리 애니메이션으로 짜릿한 추첨 순간을 제공합니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-filter"></i></div>
+            <h3 class="card-title">스마트 필터링</h3>
+            <p class="card-desc">꼭 들어가야 할 고정수, 피하고 싶은 제외수를 지정하고 홀짝 비율 등을 맞춰 최적의 황금 비율을 찾아냅니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-box-archive"></i></div>
+            <h3 class="card-title">이력 저장 및 분석</h3>
+            <p class="card-desc">생성된 모든 번호를 로컬스토리지에 자동으로 저장하며, 홀짝 비율과 합계 통계 정보를 스마트하게 한눈에 보여줍니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Lotto Generator Section -->
+    <section id="app-demo" class="demo-section">
+      <div class="container">
+        <h2 class="section-title">행운의 번호 추첨소</h2>
+
+        <div class="demo-grid">
+          <!-- Left Widget: Lotto Machine & Drawer -->
+          <div class="demo-box machine-widget">
+            <h3>🔮 로또 볼 추첨 머신</h3>
+
+            <!-- Lotto Cage (Balls shaking area) -->
+            <div id="lotto-cage" class="lotto-cage">
+              <div class="cage-inner-balls" id="cage-balls-container">
+                <!-- Dynamically populated small bouncing balls -->
+              </div>
+              <div class="cage-status" id="cage-status-text">대기 중...</div>
+            </div>
+
+            <!-- Active Draw Display -->
+            <div class="draw-result-area">
+              <div id="active-draw-balls" class="lotto-ball-container">
+                <!-- Drawn balls are placed here -->
+                <span class="placeholder-text">추첨 시작 버튼을 누르면 실시간으로 공이 추출됩니다!</span>
+              </div>
+            </div>
+
+            <!-- Lotto Generation Controls -->
+            <div class="lotto-controls">
+              <div class="control-row">
+                <label for="game-count">생성할 게임 수:</label>
+                <select id="game-count" class="lotto-select">
+                  <option value="1">1 게임</option>
+                  <option value="2">2 게임</option>
+                  <option value="3">3 게임</option>
+                  <option value="5" selected>5 게임 (추천)</option>
+                </select>
+              </div>
+
+              <!-- Collapsible Advanced Settings -->
+              <details class="advanced-settings">
+                <summary>🛠️ 상세 필터링 조건 설정</summary>
+                <div class="settings-content">
+                  <div class="filter-group">
+                    <label>📌 고정수 (반드시 포함할 번호):</label>
+                    <div class="number-input-desc">최대 5개까지, 공백으로 구분 (예: 7 14)</div>
+                    <input type="text" id="fixed-numbers" class="lotto-input" placeholder="선택 사항">
+                  </div>
+                  <div class="filter-group">
+                    <label>❌ 제외수 (생성에서 배제할 번호):</label>
+                    <div class="number-input-desc">공백으로 구분 (예: 4 13 44)</div>
+                    <input type="text" id="exclude-numbers" class="lotto-input" placeholder="선택 사항">
+                  </div>
+                  <div class="filter-group">
+                    <label>⚖️ 홀짝 균형 맞추기:</label>
+                    <select id="even-odd-ratio" class="lotto-select">
+                      <option value="any" selected>무작위 (필터링 없음)</option>
+                      <option value="balanced">3:3 (황금 비율)</option>
+                      <option value="balanced-light">4:2 또는 2:4 비율</option>
+                    </select>
+                  </div>
+                </div>
+              </details>
+
+              <div class="main-buttons">
+                <button id="btn-draw" class="btn btn-primary"><i class="fa-solid fa-play"></i> 추첨 시작</button>
+                <button id="btn-reset-machine" class="btn btn-outline"><i class="fa-solid fa-rotate-left"></i>
+                  초기화</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Widget: History & Statistics -->
+          <div class="demo-box history-widget">
+            <div class="history-header">
+              <h3>📝 최근 생성된 행운 번호</h3>
+              <button id="btn-clear-history" class="btn btn-sm btn-outline"><i class="fa-solid fa-trash"></i> 전체
+                삭제</button>
+            </div>
+
+            <div class="history-list-container">
+              <div id="history-empty" class="history-empty">
+                <i class="fa-solid fa-face-meh"></i>
+                <p>아직 생성된 번호가 없습니다.<br>왼쪽 머신에서 새로운 번호를 뽑아보세요!</p>
+              </div>
+              <ul id="history-list" class="history-list">
+                <!-- Dynamically rendered history cards -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 LottoMagic. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
