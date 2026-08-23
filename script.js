@@ -8,37 +8,24 @@ document.addEventListener('DOMContentLoaded', () => {
    1. Theme Toggle (다크 / 라이트 모드)
 ------------------------------------------- */
 function initTheme() {
-  const themeToggleBtn = document.getElementById('theme-toggle');
-  if (!themeToggleBtn) return;
+  const themeCheckbox = document.getElementById('theme-toggle-checkbox');
+  if (!themeCheckbox) return;
 
-  const icon = themeToggleBtn.querySelector('i');
-  
   const savedTheme = localStorage.getItem('theme');
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   
   const currentTheme = savedTheme || (prefersDark ? 'dark' : 'light');
   document.documentElement.setAttribute('data-theme', currentTheme);
-  updateThemeIcon(icon, currentTheme);
+  
+  // Set checkbox state
+  themeCheckbox.checked = currentTheme === 'dark';
 
-  themeToggleBtn.addEventListener('click', () => {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const nextTheme = isDark ? 'light' : 'dark';
+  themeCheckbox.addEventListener('change', () => {
+    const nextTheme = themeCheckbox.checked ? 'dark' : 'light';
     
     document.documentElement.setAttribute('data-theme', nextTheme);
     localStorage.setItem('theme', nextTheme);
-    updateThemeIcon(icon, nextTheme);
-    
-    showToast(`${nextTheme === 'dark' ? '다크' : '라이트'} 모드로 전환되었습니다.`);
   });
-}
-
-function updateThemeIcon(iconElement, theme) {
-  if (!iconElement) return;
-  if (theme === 'dark') {
-    iconElement.className = 'fa-solid fa-sun';
-  } else {
-    iconElement.className = 'fa-solid fa-moon';
-  }
 }
 
 /* -------------------------------------------
