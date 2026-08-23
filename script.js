@@ -132,7 +132,7 @@ function initLottoApp() {
     if (!container) return;
     container.innerHTML = '';
     
-    const ballColors = ['#fde047', '#60a5fa', '#f87171', '#cbd5e1', '#4ade80'];
+    const ballColors = ['#facc15', '#3b82f6', '#ef4444', '#94a3b8', '#22c55e'];
     const numBalls = 24;
     
     for (let i = 0; i < numBalls; i++) {
