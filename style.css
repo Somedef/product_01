@@ -518,6 +518,30 @@ input:checked + .slider:before {
   flex-wrap: wrap;
 }
 
+/* 641px ~ 815px 구간: 3개씩 2줄 (3x2 그리드) */
+@media (min-width: 641px) and (max-width: 815px) {
+  .lotto-ball-container {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    width: fit-content;
+    margin: 0 auto;
+  }
+}
+
+/* 640px 이하: 한 줄에 6개 유지 */
+@media (max-width: 640px) {
+  .lotto-ball-container {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .lotto-ball {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+}
+
 .lotto-ball {
   width: 44px;
   height: 44px;
